@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/diccp/schemas/finding.schema.json",
+  "title": "DICCP Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findingId", "workflowId", "sourceSha256", "category", "severity", "status", "findingVersion", "sourceLocator", "description"],
+  "properties": {
+    "findingId": {"type": "string", "format": "uuid"},
+    "workflowId": {"type": "string", "format": "uuid"},
+    "sourceSha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "category": {"enum": ["DUPLICATE", "SPELLING", "GRAMMAR", "INVALID_VALUE", "MISSING_VALUE", "OUTLIER", "REFERENCE", "TERMINOLOGY", "CUSTOM_RULE", "OTHER"]},
+    "severity": {"enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "status": {"enum": ["PENDING", "APPROVED", "MODIFIED", "REJECTED", "DEFERRED"]},
+    "findingVersion": {"type": "integer", "minimum": 1},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "sourceLocator": {"type": "object"},
+    "description": {"type": "string", "minLength": 1},
+    "evidence": {"type": "array", "items": {"type": "object"}},
+    "proposedRemediation": {"type": ["object", "null"]}
+  }
+}
