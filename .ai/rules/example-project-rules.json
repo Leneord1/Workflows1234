@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "acceptedFileTypes": ["csv", "json", "xlsx", "pdf", "docx"],
+  "maxFileBytes": 52428800,
+  "checks": [
+    {
+      "id": "required-record-id",
+      "type": "REQUIRED_FIELD",
+      "enabled": true,
+      "target": "record.id",
+      "parameters": {},
+      "severity": "HIGH"
+    },
+    {
+      "id": "unique-record-id",
+      "type": "UNIQUE",
+      "enabled": true,
+      "target": "record.id",
+      "parameters": {"scope": "document"},
+      "severity": "HIGH"
+    },
+    {
+      "id": "nonnegative-amount",
+      "type": "RANGE",
+      "enabled": true,
+      "target": "record.amount",
+      "parameters": {"minimum": 0},
+      "severity": "MEDIUM"
+    }
+  ],
+  "approvalPolicy": {
+    "findingApprovalRequired": true,
+    "individualEditApprovalRequired": true,
+    "finalReviewRequired": true,
+    "dualControlForCritical": true
+  },
+  "privacyPolicy": {
+    "redactBeforeExternalInference": true,
+    "allowExternalModels": false,
+    "storeSensitiveEmbeddings": false,
+    "ephemeralSessionTtlHours": 24
+  }
+}
