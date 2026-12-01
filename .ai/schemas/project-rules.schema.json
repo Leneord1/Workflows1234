@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/diccp/schemas/project-rules.schema.json",
+  "title": "DICCP Project Rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "acceptedFileTypes", "checks"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "acceptedFileTypes": {"type": "array", "uniqueItems": true, "items": {"enum": ["csv", "json", "xls", "xlsx", "xlsm", "pdf", "doc", "docx"]}},
+    "maxFileBytes": {"type": "integer", "minimum": 1},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "enabled"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "type": {"enum": ["REQUIRED_FIELD", "TYPE", "RANGE", "ENUM", "UNIQUE", "REFERENCE", "REGEX", "TERMINOLOGY", "OUTLIER", "DUPLICATE"]},
+          "enabled": {"type": "boolean"},
+          "target": {"type": "string"},
+          "parameters": {"type": "object"},
+          "severity": {"enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]}
+        }
+      }
+    },
+    "approvalPolicy": {"type": "object"},
+    "privacyPolicy": {"type": "object"}
+  }
+}
