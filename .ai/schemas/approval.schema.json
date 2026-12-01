@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/diccp/schemas/approval.schema.json",
+  "title": "DICCP Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subjectType", "subjectId", "subjectVersion", "sourceSha256", "decision", "reviewerId", "decidedAt"],
+  "properties": {
+    "subjectType": {"enum": ["FINDING", "EDIT", "FINAL_REVIEW"]},
+    "subjectId": {"type": "string", "format": "uuid"},
+    "subjectVersion": {"type": "integer", "minimum": 1},
+    "sourceSha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "decision": {"enum": ["APPROVED", "MODIFIED", "REJECTED", "DEFERRED"]},
+    "reviewerId": {"type": "string", "minLength": 1},
+    "decidedAt": {"type": "string", "format": "date-time"},
+    "comment": {"type": "string"},
+    "modifiedPayload": {"type": ["object", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"decision": {"const": "MODIFIED"}}},
+      "then": {"required": ["modifiedPayload"], "properties": {"modifiedPayload": {"type": "object"}}}
+    }
+  ]
+}
